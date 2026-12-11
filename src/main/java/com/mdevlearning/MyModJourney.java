@@ -102,6 +102,17 @@ public class MyModJourney implements ModInitializer {
 		return item;
 	}
 
+	// This adds effects to the player when eating the food
+	public static final Consumable POISON_FOOD_CONSUMABLE_COMPONENT = Consumables.defaultFood()
+			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.POISON, 10 * 20, 1), 1.0f))
+			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.NAUSEA, 10 * 20, 1), 1.0f))
+			.build();
+
+	// This always make the food always edible
+	public static final FoodProperties POISON_FOOD_COMPONENT = new FoodProperties.Builder()
+			.alwaysEdible()
+			.build();
+
 	// Registering the item in the game
 	public static final Item SUSPICIOUS_SUBSTANCE = register(
 			ModItemIds.SUSPICIOUS_SUBSTANCE,
@@ -116,21 +127,10 @@ public class MyModJourney implements ModInitializer {
 
 	);
 
-	// This adds effects to the player when eating the food
-	public static final Consumable NAUSEA_FOOD_CONSUMABLE_COMPONENT = Consumables.defaultFood()
-			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.NAUSEA, 10 * 20, 1), 1.0f))
-			.build();
-
-	// This always make the food always edible
-	public static final FoodProperties NAUSEA_FOOD_COMPONENT = new FoodProperties.Builder()
-			.alwaysEdible()
-			.build();
-
-
 	public static final Item POISONOUS_APPLE = register(
 			ModItemIds.POISONOUS_APPLE,
 			Item::new, // Item::new creates an instance of Item from Item.Properties, calling the constructor and taking Item.Properties as the parameter
-			new Item.Properties().food(NAUSEA_FOOD_COMPONENT, NAUSEA_FOOD_CONSUMABLE_COMPONENT) // Adding the food Component to the item
+			new Item.Properties().food(POISON_FOOD_COMPONENT, POISON_FOOD_CONSUMABLE_COMPONENT) // Adding the food Component to the item
 	);
 
 
