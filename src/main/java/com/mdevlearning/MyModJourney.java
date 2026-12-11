@@ -2,12 +2,16 @@ package com.mdevlearning;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -36,10 +40,25 @@ public class MyModJourney implements ModInitializer {
     private static void initialize() {
 		// Getting the even for modifying entries
 		// Then registering an event handler that adds the item to the ingredients group in the game
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS)
-				.register((creativeTab) -> creativeTab.accept(MyModJourney.SUSPICIOUS_SUBSTANCE));
+		/*CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS)
+				.register((creativeTab) -> creativeTab.accept(MyModJourney.SUSPICIOUS_SUBSTANCE));*/
+
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, CUSTOM_CREATIVE_TAB_KEY, CUSTOM_CREATIVE_TAB);
 
     }
+
+	public static final ResourceKey<CreativeModeTab> CUSTOM_CREATIVE_TAB_KEY = ResourceKey.create(
+			BuiltInRegistries.CREATIVE_MODE_TAB.key(), MyModJourney.id("creative_tab")
+	);
+
+	public static final CreativeModeTab CUSTOM_CREATIVE_TAB = FabricCreativeModeTab.builder()
+			.icon(() -> new ItemStack(MyModJourney.SUSPICIOUS_SUBSTANCE))
+			.title(Component.translatable("creativeTab.modjourney"))
+			.displayItems((params, output) -> {
+				output.accept(MyModJourney.SUSPICIOUS_SUBSTANCE);
+
+			})
+			.build();
 
     // This method is for registering items in the game
 	public static Item register(ResourceKey<Item> itemKey, Function<Item.Properties, Item> itemFactory, Item.Properties settings) {
