@@ -3,6 +3,7 @@ package com.mdevlearning;
 import net.fabricmc.api.ModInitializer;
 // import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -15,8 +16,11 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.component.CookingFuel;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -51,6 +55,12 @@ public class MyModJourney implements ModInitializer {
 
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, CUSTOM_CREATIVE_TAB_KEY, CUSTOM_CREATIVE_TAB);
 
+		// Modifying the cooking time for the custom fuel
+		/*DefaultItemComponentEvents.MODIFY.register(modifyContext -> {
+			modifyContext.modify(MyModJourney.QUARK_MATTER, (builder, provider, item) -> builder.set(DataComponents.COOKING_FUEL,
+					new CookingFuel(ContextIntProviders.COOKING_TIME_COAL, ContextFloatProviders.COOKING_FAST_SPEED_MULTIPLIER)));
+		});*/
+
     }
 
 	public static final ResourceKey<CreativeModeTab> CUSTOM_CREATIVE_TAB_KEY = ResourceKey.create(
@@ -63,6 +73,7 @@ public class MyModJourney implements ModInitializer {
 			.displayItems((params, output) -> {
 				output.accept(MyModJourney.SUSPICIOUS_SUBSTANCE);
 				output.accept(MyModJourney.POISONOUS_APPLE);
+				output.accept(MyModJourney.QUARK_MATTER);
 
 				// Custom ItemStacks
 				// This creates a copy of an existing item, changes the item name and adds lore
@@ -96,6 +107,13 @@ public class MyModJourney implements ModInitializer {
 			ModItemIds.SUSPICIOUS_SUBSTANCE,
 			Item::new, // Item::new creates an instance of Item from Item.Properties, calling the constructor and taking Item.Properties as the parameter
 			new Item.Properties()
+	);
+
+	public static final Item QUARK_MATTER = register(
+			ModItemIds.QUARK_MATTER,
+			Item::new, // Item::new creates an instance of Item from Item.Properties, calling the constructor and taking Item.Properties as the parameter
+			new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_COAL)
+
 	);
 
 	// This adds effects to the player when eating the food
