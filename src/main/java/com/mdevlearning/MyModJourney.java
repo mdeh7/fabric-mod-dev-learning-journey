@@ -1,20 +1,26 @@
 package com.mdevlearning;
 
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+// import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.component.ItemLore;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.List;
 import java.util.function.Function;
 
 public class MyModJourney implements ModInitializer {
@@ -56,6 +62,15 @@ public class MyModJourney implements ModInitializer {
 			.title(Component.translatable("creativeTab.modjourney"))
 			.displayItems((params, output) -> {
 				output.accept(MyModJourney.SUSPICIOUS_SUBSTANCE);
+				output.accept(MyModJourney.POISONOUS_APPLE);
+
+				// Custom ItemStacks
+				// This creates a copy of an existing item, changes the item name and adds lore
+				// It also makes it part of the mod
+				ItemStack stack = new ItemStack(Items.SEA_PICKLE);
+				stack.set(DataComponents.ITEM_NAME, Component.literal("Pickle Rick"));
+				stack.set(DataComponents.LORE, new ItemLore(List.of(Component.literal("I'm pickle riiiick!"))));
+				output.accept(stack);
 
 			})
 			.build();
@@ -82,6 +97,24 @@ public class MyModJourney implements ModInitializer {
 			Item::new, // Item::new creates an instance of Item from Item.Properties, calling the constructor and taking Item.Properties as the parameter
 			new Item.Properties()
 	);
+
+	// This adds effects to the player when eating the food
+	public static final Consumable NAUSEA_FOOD_CONSUMABLE_COMPONENT = Consumables.defaultFood()
+			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.NAUSEA, 10 * 20, 1), 1.0f))
+			.build();
+
+	// This always make the food always edible
+	public static final FoodProperties NAUSEA_FOOD_COMPONENT = new FoodProperties.Builder()
+			.alwaysEdible()
+			.build();
+
+
+	public static final Item POISONOUS_APPLE = register(
+			ModItemIds.POISONOUS_APPLE,
+			Item::new, // Item::new creates an instance of Item from Item.Properties, calling the constructor and taking Item.Properties as the parameter
+			new Item.Properties().food(NAUSEA_FOOD_COMPONENT, NAUSEA_FOOD_CONSUMABLE_COMPONENT) // Adding the food Component to the item
+	);
+
 
 	public static Identifier id(String path) {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
