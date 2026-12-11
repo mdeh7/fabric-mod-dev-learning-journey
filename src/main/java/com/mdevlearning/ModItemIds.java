@@ -1,0 +1,18 @@
+package com.mdevlearning;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
+
+// This class holds the name of the item, stored as a ResourceKey
+// ResourceKey: Holds the name of the mod, the name of the item, and what registry it's for
+public class ModItemIds {
+    // This is a helper method that creates a ResourceKey, using the items name. The rest of the data is filled with constants
+    public static ResourceKey<Item> create(String name) {
+        // Creating the item key.
+        return ResourceKey.create(Registries.ITEM, MyModJourney.id(name));
+    }
+
+    // Creating the item
+    public static final ResourceKey<Item> SUSPICIOUS_SUBSTANCE = create("suspicious_substance");
+}

@@ -16,10 +16,10 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.mdevlearning.ExampleMod"
+			"com.mdevlearning.MyModJourney"
 		],
 		"client": [
-			"com.mdevlearning.client.ExampleModClient"
+			"com.mdevlearning.client.MyModJourneyClient"
 		]
 	},
 	"mixins": [
