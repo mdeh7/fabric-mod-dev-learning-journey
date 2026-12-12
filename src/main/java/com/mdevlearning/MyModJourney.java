@@ -74,6 +74,7 @@ public class MyModJourney implements ModInitializer {
 				output.accept(MyModJourney.SUSPICIOUS_SUBSTANCE);
 				output.accept(MyModJourney.POISONOUS_APPLE);
 				output.accept(MyModJourney.QUARK_MATTER);
+				output.accept(MyModJourney.BONE_MARROW);
 
 				// Custom ItemStacks
 				// This creates a copy of an existing item, changes the item name and adds lore
@@ -131,6 +132,12 @@ public class MyModJourney implements ModInitializer {
 			ModItemIds.POISONOUS_APPLE,
 			Item::new, // Item::new creates an instance of Item from Item.Properties, calling the constructor and taking Item.Properties as the parameter
 			new Item.Properties().food(POISON_FOOD_COMPONENT, POISON_FOOD_CONSUMABLE_COMPONENT) // Adding the food Component to the item
+	);
+
+	public static final Item BONE_MARROW = register(
+			ModItemIds.BONE_MARROW,
+			Item::new, // Item::new creates an instance of Item from Item.Properties, calling the constructor and taking Item.Properties as the parameter
+			new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_ALWAYS_ADD_ONE)
 	);
 
 
