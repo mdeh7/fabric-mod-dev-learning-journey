@@ -4,6 +4,7 @@ import net.fabricmc.api.ModInitializer;
 // import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -14,6 +15,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.component.CookingFuel;
@@ -102,6 +104,22 @@ public class MyModJourney implements ModInitializer {
 
 		return item;
 	}
+
+	// Potion instance -> Creating the potion in the game
+	// Note: Potion instance code must be in a class that implements ModInitializer
+	// registerForHolder() 3 params: Name of registry, Potion ResourceKey, Potion object (with name and MobEffect, including the effect, duration and amplifier)
+	public static final Holder<Potion> TATER_POTION =
+			Registry.registerForHolder(
+					BuiltInRegistries.POTION,
+					ModPotionIds.TATER_POTION,
+					new Potion("tater",
+							new MobEffectInstance(
+									MyModJourneyEffects.TATER,
+									3600,
+									0
+							)
+					)
+			);
 
 	// This adds effects to the player when eating the food
 	public static final Consumable POISON_FOOD_CONSUMABLE_COMPONENT = Consumables.defaultFood()
