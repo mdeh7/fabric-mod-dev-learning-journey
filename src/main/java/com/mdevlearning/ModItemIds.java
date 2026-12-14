@@ -18,4 +18,5 @@ public class ModItemIds {
     public static final ResourceKey<Item> POISONOUS_APPLE = create("poisonous_apple");
     public static final ResourceKey<Item> QUARK_MATTER = create("quark_matter");
     public static final ResourceKey<Item> BONE_MARROW = create("bone_marrow");
+    public static final ResourceKey<Item> REGULAR_FROG_SPAWN_EGG = create("regular_frog_spawn_egg");
 }

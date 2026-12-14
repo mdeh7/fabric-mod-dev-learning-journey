@@ -2,6 +2,7 @@ package com.mdevlearning;
 
 import net.fabricmc.api.ModInitializer;
 // import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.minecraft.core.Holder;
@@ -13,6 +14,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.alchemy.Potion;
@@ -56,6 +59,10 @@ public class MyModJourney implements ModInitializer {
 				.register((creativeTab) -> creativeTab.accept(MyModJourney.SUSPICIOUS_SUBSTANCE));*/
 
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, CUSTOM_CREATIVE_TAB_KEY, CUSTOM_CREATIVE_TAB);
+
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(creativeTab -> {
+			creativeTab.accept(MyModJourney.REGULAR_FROG_SPAWN_EGG);
+		});
 
 		// Modifying the cooking time for the custom fuel
 		/*DefaultItemComponentEvents.MODIFY.register(modifyContext -> {
@@ -156,6 +163,12 @@ public class MyModJourney implements ModInitializer {
 			ModItemIds.BONE_MARROW,
 			Item::new, // Item::new creates an instance of Item from Item.Properties, calling the constructor and taking Item.Properties as the parameter
 			new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_ALWAYS_ADD_ONE)
+	);
+
+	public static final Item REGULAR_FROG_SPAWN_EGG = register(
+			ModItemIds.REGULAR_FROG_SPAWN_EGG,
+			SpawnEggItem::new, // SpawnEggItem::new creates an instance of SpawnEggItem from Item.Properties, calling the constructor and taking Item.Properties as the parameter
+			new Item.Properties().spawnEgg(EntityTypes.FROG)
 	);
 
 
