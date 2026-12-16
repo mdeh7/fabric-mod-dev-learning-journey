@@ -48,6 +48,7 @@ public class MyModJourney implements ModInitializer {
 
 		LOGGER.info("Hello Fabric world!");
 		MyModJourney.initialize(); // Statically initialising the class so the item is in the game
+		MyModJourneyEntityTypes.initialize(); // Registering the custom mini golem entity
 	}
 
 	// Note: Calling a method on a class statically initialises it, if it hasn't been previously loaded.
