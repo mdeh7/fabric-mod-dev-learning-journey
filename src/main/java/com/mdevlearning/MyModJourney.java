@@ -63,6 +63,7 @@ public class MyModJourney implements ModInitializer {
 
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(creativeTab -> {
 			creativeTab.accept(MyModJourney.REGULAR_FROG_SPAWN_EGG);
+			creativeTab.accept(MyModJourney.MINI_GOLEM_SPAWN_EGG);
 		});
 
 		// Modifying the cooking time for the custom fuel
@@ -170,6 +171,12 @@ public class MyModJourney implements ModInitializer {
 			ModItemIds.REGULAR_FROG_SPAWN_EGG,
 			SpawnEggItem::new, // SpawnEggItem::new creates an instance of SpawnEggItem from Item.Properties, calling the constructor and taking Item.Properties as the parameter
 			new Item.Properties().spawnEgg(EntityTypes.FROG)
+	);
+
+	public static final Item MINI_GOLEM_SPAWN_EGG = register(
+			ModItemIds.MINI_GOLEM_SPAWN_EGG,
+			SpawnEggItem::new, // SpawnEggItem::new creates an instance of SpawnEggItem from Item.Properties, calling the constructor and taking Item.Properties as the parameter
+			new Item.Properties().spawnEgg(MyModJourneyEntityTypes.MINI_GOLEM)
 	);
 
 
