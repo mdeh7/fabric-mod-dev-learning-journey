@@ -1,30 +1,30 @@
 package com.mdevlearning;
 
+import com.mdevlearning.item.armour.GuiditeArmourMaterial;
 import net.fabricmc.api.ModInitializer;
 // import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
-import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
-import net.minecraft.world.item.component.CookingFuel;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
-import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -66,6 +66,16 @@ public class MyModJourney implements ModInitializer {
 			creativeTab.accept(MyModJourney.MINI_GOLEM_SPAWN_EGG);
 		});
 
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
+				.register((creativeTab) -> {
+					creativeTab.accept(MyModJourney.GUIDITE_SWORD);
+					creativeTab.accept(MyModJourney.GUIDITE_PICKAXE);
+					creativeTab.accept(MyModJourney.GUIDITE_AXE);
+					creativeTab.accept(MyModJourney.GUIDITE_SPEAR);
+					creativeTab.accept(MyModJourney.GUIDITE_HOE);
+					creativeTab.accept(MyModJourney.GUIDITE_SHOVEL);
+				});
+
 		// Modifying the cooking time for the custom fuel
 		/*DefaultItemComponentEvents.MODIFY.register(modifyContext -> {
 			modifyContext.modify(MyModJourney.QUARK_MATTER, (builder, provider, item) -> builder.set(DataComponents.COOKING_FUEL,
@@ -73,6 +83,19 @@ public class MyModJourney implements ModInitializer {
 		});*/
 
     }
+
+	// ToolMaterial tag
+	// Blocks with this tag will not drop anything, if mined with this ToolMaterial
+	public static final TagKey<Block> INCORRECT_FOR_GUIDITE_TOOL = TagKey.create(Registries.BLOCK, MyModJourney.id("incorrect_for_guidite_tool"));
+
+	public static final ToolMaterial GUIDITE_TOOL_MATERIAL = new ToolMaterial(
+			INCORRECT_FOR_GUIDITE_TOOL, // Blocks with this tag will not drop anything if this ToolMaterial is used on them
+			455, // Durability of tools
+			5.0F, // Mining speed
+			1.5F, // Additional attack damage this ToolMaterial will have
+			22, // Enchantability of tools of this Tool Material
+			GuiditeArmourMaterial.REPAIRS_GUIDITE_ARMOUR // Items with this tag can be used to repair tools of this ToolMaterial
+	);
 
 	public static final ResourceKey<CreativeModeTab> CUSTOM_CREATIVE_TAB_KEY = ResourceKey.create(
 			BuiltInRegistries.CREATIVE_MODE_TAB.key(), MyModJourney.id("creative_tab")
@@ -177,6 +200,43 @@ public class MyModJourney implements ModInitializer {
 			ModItemIds.MINI_GOLEM_SPAWN_EGG,
 			SpawnEggItem::new, // SpawnEggItem::new creates an instance of SpawnEggItem from Item.Properties, calling the constructor and taking Item.Properties as the parameter
 			new Item.Properties().spawnEgg(MyModJourneyEntityTypes.MINI_GOLEM)
+	);
+
+	public static final Item GUIDITE_SWORD = register(
+			ModItemIds.GUIDITE_SWORD,
+			Item::new, // Item::new creates an instance of Item from Item.Properties, calling the constructor and taking Item.Properties as the parameter
+			new Item.Properties().sword(GUIDITE_TOOL_MATERIAL, 1f, 1f) // Params: ToolMaterial, attackDamage, attackSpeed
+	);
+
+	public static final Item GUIDITE_PICKAXE = register(
+			ModItemIds.GUIDITE_PICKAXE,
+			Item::new, // Item::new creates an instance of Item from Item.Properties, calling the constructor and taking Item.Properties as the parameter
+			new Item.Properties().pickaxe(GUIDITE_TOOL_MATERIAL, 2.0F, -1.0F) // Params: ToolMaterial, attackDamage, attackSpeed
+	);
+
+	public static final Item GUIDITE_AXE = register(
+			ModItemIds.GUIDITE_AXE,
+			Item::new, // Item::new creates an instance of Item from Item.Properties, calling the constructor and taking Item.Properties as the parameter
+			new Item.Properties().axe(GUIDITE_TOOL_MATERIAL, 5.0F, -3.0F) // Params: ToolMaterial, attackDamage, attackSpeed
+	);
+
+	public static final Item GUIDITE_SHOVEL = register(
+			ModItemIds.GUIDITE_SHOVEL,
+			Item::new, // Item::new creates an instance of Item from Item.Properties, calling the constructor and taking Item.Properties as the parameter
+			new Item.Properties().shovel(GUIDITE_TOOL_MATERIAL, 1.0F, -1.0F) // Params: ToolMaterial, attackDamage, attackSpeed
+	);
+
+	public static final Item GUIDITE_HOE = register(
+			ModItemIds.GUIDITE_HOE,
+			Item::new, // Item::new creates an instance of Item from Item.Properties, calling the constructor and taking Item.Properties as the parameter
+			new Item.Properties().hoe(GUIDITE_TOOL_MATERIAL, 2.0F, -1.0F) // Params: ToolMaterial, attackDamage, attackSpeed
+	);
+
+	public static final Item GUIDITE_SPEAR = register(
+			ModItemIds.GUIDITE_SPEAR,
+			Item::new, // Item::new creates an instance of Item from Item.Properties, calling the constructor and taking Item.Properties as the parameter
+			// Params: ToolMaterial, attackDuration, damageMultiplier, delay, dismountTime, dismountThreshold, knockbackTime, knockbackThreshold, damageTime, damageThreshold
+			new Item.Properties().spear(GUIDITE_TOOL_MATERIAL, 2.8f, 0.3f, 1.4f, 1.1f, 2.0f, 1.1f, 0.15f, 0.25f, 0.45f)
 	);
 
 

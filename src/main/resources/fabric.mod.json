@@ -20,6 +20,9 @@
 		],
 		"client": [
 			"com.mdevlearning.client.MyModJourneyClient"
+		],
+		"fabric-datagen": [
+			"com.mdevlearning.datagen.MyModJourneyDataGenerator"
 		]
 	},
 	"mixins": [

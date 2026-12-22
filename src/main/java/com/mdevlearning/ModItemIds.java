@@ -20,4 +20,10 @@ public class ModItemIds {
     public static final ResourceKey<Item> BONE_MARROW = create("bone_marrow");
     public static final ResourceKey<Item> REGULAR_FROG_SPAWN_EGG = create("regular_frog_spawn_egg");
     public static final ResourceKey<Item> MINI_GOLEM_SPAWN_EGG = create("mini_golem_spawn_egg");
+    public static final ResourceKey<Item> GUIDITE_SWORD = create("guidite_sword");
+    public static final ResourceKey<Item> GUIDITE_PICKAXE = create("guidite_pickaxe");
+    public static final ResourceKey<Item> GUIDITE_AXE = create("guidite_axe");
+    public static final ResourceKey<Item> GUIDITE_SHOVEL = create("guidite_shovel");
+    public static final ResourceKey<Item> GUIDITE_HOE = create("guidite_hoe");
+    public static final ResourceKey<Item> GUIDITE_SPEAR = create("guidite_spear");
 }

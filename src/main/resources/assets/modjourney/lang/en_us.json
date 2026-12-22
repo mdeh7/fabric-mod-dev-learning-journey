@@ -11,5 +11,11 @@
   "item.minecraft.potion.effect.tater": "Potion of Tater",
   "item.minecraft.splash_potion.effect.tater": "Splash Potion of Tater",
   "item.minecraft.lingering_potion.effect.tater": "Lingering Potion of Tater",
+  "item.modjourney.guidite_sword": "Guidite Sword",
+  "item.modjourney.guidite_pickaxe": "Guidite Pickaxe",
+  "item.modjourney.guidite_axe": "Guidite Axe",
+  "item.modjourney.guidite_shovel": "Guidite Shovel",
+  "item.modjourney.guidite_hoe": "Guidite Hoe",
+  "item.modjourney.guidite_spear": "Guidite Spear",
   "creativeTab.modjourney": "MyModJourney"
 }
