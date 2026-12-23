@@ -30,7 +30,7 @@ public class ModItems {
 
 
     public static void initialize() {
-        // Getting the even for modifying entries
+        // Getting the event for modifying entries
         // Then registering an event handler that adds the item to the ingredients group in the game
 		/*CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS)
 				.register((creativeTab) -> creativeTab.accept(MyModJourney.SUSPICIOUS_SUBSTANCE));*/
@@ -199,18 +199,5 @@ public class ModItems {
             // Params: ToolMaterial, attackDuration, damageMultiplier, delay, dismountTime, dismountThreshold, knockbackTime, knockbackThreshold, damageTime, damageThreshold
             new Item.Properties().spear(GUIDITE_TOOL_MATERIAL, 2.8f, 0.3f, 1.4f, 1.1f, 2.0f, 1.1f, 0.15f, 0.25f, 0.45f)
     );
-
-    /*public static final Holder<Potion> TATER_POTION =
-            Registry.registerForHolder(
-                    BuiltInRegistries.POTION,
-                    ModPotionIds.TATER_POTION,
-                    new Potion("tater",
-                            new MobEffectInstance(
-                                    MyModJourneyEffects.TATER,
-                                    3600,
-                                    0
-                            )
-                    )
-            );*/
 
 }
