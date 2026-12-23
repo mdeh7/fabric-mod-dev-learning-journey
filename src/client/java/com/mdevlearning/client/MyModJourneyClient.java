@@ -1,6 +1,8 @@
 package com.mdevlearning.client;
 
-import com.mdevlearning.MyModJourneyEntityTypes;
+import com.mdevlearning.client.entities.MiniGolemEntityRenderer;
+import com.mdevlearning.client.entities.MyModJourneyEntityModelLayers;
+import com.mdevlearning.entities.MyModJourneyEntityTypes;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 

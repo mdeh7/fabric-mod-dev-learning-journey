@@ -1,6 +1,6 @@
 package com.mdevlearning.item.armour;
 
-import com.mdevlearning.MyModJourney;
+import com.mdevlearning.item.MyModJourneyItems;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
@@ -20,11 +20,11 @@ public class GuiditeArmourMaterial {
     // endregion base_durability
 
     // region material_key
-    public static final ResourceKey<EquipmentAsset> GUIDITE_ARMOUR_MATERIAL_KEY = ResourceKey.create(EquipmentAssets.ROOT_ID, MyModJourney.id("guidite"));
+    public static final ResourceKey<EquipmentAsset> GUIDITE_ARMOUR_MATERIAL_KEY = ResourceKey.create(EquipmentAssets.ROOT_ID, MyModJourneyItems.id("guidite"));
     // endregion material_key
 
     // region repair_tag
-    public static final TagKey<Item> REPAIRS_GUIDITE_ARMOUR = TagKey.create(BuiltInRegistries.ITEM.key(), MyModJourney.id("repairs_guidite_armour"));
+    public static final TagKey<Item> REPAIRS_GUIDITE_ARMOUR = TagKey.create(BuiltInRegistries.ITEM.key(), MyModJourneyItems.id("repairs_guidite_armour"));
     //endregion repair_tag
 
     // region guidite_armour_material

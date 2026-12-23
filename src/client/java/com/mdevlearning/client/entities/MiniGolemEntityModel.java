@@ -1,4 +1,4 @@
-package com.mdevlearning.client;
+package com.mdevlearning.client.entities;
 
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;

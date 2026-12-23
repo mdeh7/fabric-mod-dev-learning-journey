@@ -1,4 +1,4 @@
-package com.mdevlearning;
+package com.mdevlearning.item;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -10,7 +10,7 @@ public class ModItemIds {
     // This is a helper method that creates a ResourceKey, using the items name. The rest of the data is filled with constants
     public static ResourceKey<Item> create(String name) {
         // Creating the item key.
-        return ResourceKey.create(Registries.ITEM, MyModJourney.id(name));
+        return ResourceKey.create(Registries.ITEM, MyModJourneyItems.id(name));
     }
 
     // Creating the item

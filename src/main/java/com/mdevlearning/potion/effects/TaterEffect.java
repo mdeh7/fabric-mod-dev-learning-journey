@@ -1,4 +1,4 @@
-package com.mdevlearning;
+package com.mdevlearning.potion.effects;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;

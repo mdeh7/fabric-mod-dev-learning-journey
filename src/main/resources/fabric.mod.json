@@ -16,7 +16,9 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.mdevlearning.MyModJourney"
+          "com.mdevlearning.item.MyModJourneyItems",
+			"com.mdevlearning.potion.MyModJourneyPotions",
+			"com.mdevlearning.potion.effects.MyModJourneyEffects"
 		],
 		"client": [
 			"com.mdevlearning.client.MyModJourneyClient"

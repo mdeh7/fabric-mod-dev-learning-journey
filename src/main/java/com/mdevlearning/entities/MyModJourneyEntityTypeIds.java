@@ -1,5 +1,6 @@
-package com.mdevlearning;
+package com.mdevlearning.entities;
 
+import com.mdevlearning.item.MyModJourneyItems;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
@@ -12,7 +13,7 @@ public class MyModJourneyEntityTypeIds {
     private static ResourceKey<EntityType<?>> create(String name) {
 
         // Creating the entity ID.
-        return ResourceKey.create(Registries.ENTITY_TYPE, MyModJourney.id(name));
+        return ResourceKey.create(Registries.ENTITY_TYPE, MyModJourneyItems.id(name));
     }
 
     // Creating the entity

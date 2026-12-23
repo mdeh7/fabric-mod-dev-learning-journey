@@ -1,5 +1,6 @@
-package com.mdevlearning;
+package com.mdevlearning.potion;
 
+import com.mdevlearning.item.MyModJourneyItems;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -10,7 +11,7 @@ import net.minecraft.world.item.alchemy.Potion;
 public class ModPotionIds {
     // This is a helper method that creates a ResourceKey, using the potions name. The rest of the data is filled with constants
     private static ResourceKey<Potion> create(String name) {
-        Identifier id = MyModJourney.id(name);
+        Identifier id = MyModJourneyItems.id(name);
 
         // Creating the potion key.
         return ResourceKey.create(Registries.POTION, id);

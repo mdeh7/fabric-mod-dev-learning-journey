@@ -1,4 +1,4 @@
-package com.mdevlearning;
+package com.mdevlearning.entities;
 
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;

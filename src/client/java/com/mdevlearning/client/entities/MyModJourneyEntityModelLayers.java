@@ -1,6 +1,6 @@
-package com.mdevlearning.client;
+package com.mdevlearning.client.entities;
 
-import com.mdevlearning.MyModJourney;
+import com.mdevlearning.item.MyModJourneyItems;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 
@@ -9,7 +9,7 @@ public class MyModJourneyEntityModelLayers {
     public static final ModelLayerLocation MINI_GOLEM = createMain("mini_golem");
 
     private static ModelLayerLocation createMain(String name) {
-        return new ModelLayerLocation(MyModJourney.id(name), "main");
+        return new ModelLayerLocation(MyModJourneyItems.id(name), "main");
     }
 
     public static void registerModelLayers() {

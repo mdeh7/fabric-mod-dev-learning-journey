@@ -1,38 +1,13 @@
-package com.mdevlearning;
+package com.mdevlearning.item;
 
-import com.mdevlearning.item.armour.GuiditeArmourMaterial;
+import com.mdevlearning.entities.MyModJourneyEntityTypes;
 import net.fabricmc.api.ModInitializer;
 // import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
-import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
-import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
-import net.minecraft.core.Holder;
-import net.minecraft.core.Registry;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EntityTypes;
-import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.*;
-import net.minecraft.world.item.alchemy.Potion;
-import net.minecraft.world.item.component.Consumable;
-import net.minecraft.world.item.component.Consumables;
-import net.minecraft.world.item.component.ItemLore;
-import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.List;
-import java.util.function.Function;
-
-public class MyModJourney implements ModInitializer {
+public class MyModJourneyItems implements ModInitializer {
 	public static final String MOD_ID = "modjourney";
 
 	// This logger is used to write text to the console and the log file.
@@ -47,19 +22,19 @@ public class MyModJourney implements ModInitializer {
 		// Proceed with mild caution.
 
 		LOGGER.info("Hello Fabric world!");
-		MyModJourney.initialize(); // Statically initialising the class so the item is in the game
+		ModItems.initialize(); // Statically initialising the class so the item is in the game
 		MyModJourneyEntityTypes.initialize(); // Registering the custom mini golem entity
 	}
 
 	// Note: Calling a method on a class statically initialises it, if it hasn't been previously loaded.
 	// This means all static fields are evaluated. This is what the dummy (or empty) initalise method is for
-    private static void initialize() {
+    //private static void initialize() {
 		// Getting the even for modifying entries
 		// Then registering an event handler that adds the item to the ingredients group in the game
 		/*CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS)
 				.register((creativeTab) -> creativeTab.accept(MyModJourney.SUSPICIOUS_SUBSTANCE));*/
 
-		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, CUSTOM_CREATIVE_TAB_KEY, CUSTOM_CREATIVE_TAB);
+		/*Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, CUSTOM_CREATIVE_TAB_KEY, CUSTOM_CREATIVE_TAB);
 
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(creativeTab -> {
 			creativeTab.accept(MyModJourney.REGULAR_FROG_SPAWN_EGG);
@@ -74,7 +49,7 @@ public class MyModJourney implements ModInitializer {
 					creativeTab.accept(MyModJourney.GUIDITE_SPEAR);
 					creativeTab.accept(MyModJourney.GUIDITE_HOE);
 					creativeTab.accept(MyModJourney.GUIDITE_SHOVEL);
-				});
+				});*/
 
 		// Modifying the cooking time for the custom fuel
 		/*DefaultItemComponentEvents.MODIFY.register(modifyContext -> {
@@ -82,9 +57,9 @@ public class MyModJourney implements ModInitializer {
 					new CookingFuel(ContextIntProviders.COOKING_TIME_COAL, ContextFloatProviders.COOKING_FAST_SPEED_MULTIPLIER)));
 		});*/
 
-    }
+    //}
 
-	// ToolMaterial tag
+/*	// ToolMaterial tag
 	// Blocks with this tag will not drop anything, if mined with this ToolMaterial
 	public static final TagKey<Block> INCORRECT_FOR_GUIDITE_TOOL = TagKey.create(Registries.BLOCK, MyModJourney.id("incorrect_for_guidite_tool"));
 
@@ -95,9 +70,9 @@ public class MyModJourney implements ModInitializer {
 			1.5F, // Additional attack damage this ToolMaterial will have
 			22, // Enchantability of tools of this Tool Material
 			GuiditeArmourMaterial.REPAIRS_GUIDITE_ARMOUR // Items with this tag can be used to repair tools of this ToolMaterial
-	);
+	);*/
 
-	public static final ResourceKey<CreativeModeTab> CUSTOM_CREATIVE_TAB_KEY = ResourceKey.create(
+	/*public static final ResourceKey<CreativeModeTab> CUSTOM_CREATIVE_TAB_KEY = ResourceKey.create(
 			BuiltInRegistries.CREATIVE_MODE_TAB.key(), MyModJourney.id("creative_tab")
 	);
 
@@ -119,9 +94,9 @@ public class MyModJourney implements ModInitializer {
 				output.accept(stack);
 
 			})
-			.build();
+			.build();*/
 
-    // This method is for registering items in the game
+    /*// This method is for registering items in the game
 	public static Item register(ResourceKey<Item> itemKey, Function<Item.Properties, Item> itemFactory, Item.Properties settings) {
 		// ResourceKey: Holds the name of the mod, the name of the item, and what registry it's for
 		// Function<Item.Properties, Item>: e.g. Function<T, R>. Accepts one argument and produces an output. <T> is the type of input. <R> is the type of result
@@ -135,12 +110,12 @@ public class MyModJourney implements ModInitializer {
 		Registry.register(BuiltInRegistries.ITEM, itemKey, item); // Params: Name of Registry, ResourceKey, Item instance
 
 		return item;
-	}
+	}*/
 
 	// Potion instance -> Creating the potion in the game
 	// Note: Potion instance code must be in a class that implements ModInitializer
 	// registerForHolder() 3 params: Name of registry, Potion ResourceKey, Potion object (with name and MobEffect, including the effect, duration and amplifier)
-	public static final Holder<Potion> TATER_POTION =
+	/*public static final Holder<Potion> TATER_POTION =
 			Registry.registerForHolder(
 					BuiltInRegistries.POTION,
 					ModPotionIds.TATER_POTION,
@@ -151,9 +126,9 @@ public class MyModJourney implements ModInitializer {
 									0
 							)
 					)
-			);
+			);*/
 
-	// This adds effects to the player when eating the food
+	/*// This adds effects to the player when eating the food
 	public static final Consumable POISON_FOOD_CONSUMABLE_COMPONENT = Consumables.defaultFood()
 			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.POISON, 10 * 20, 1), 1.0f))
 			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.NAUSEA, 10 * 20, 1), 1.0f))
@@ -237,7 +212,7 @@ public class MyModJourney implements ModInitializer {
 			Item::new, // Item::new creates an instance of Item from Item.Properties, calling the constructor and taking Item.Properties as the parameter
 			// Params: ToolMaterial, attackDuration, damageMultiplier, delay, dismountTime, dismountThreshold, knockbackTime, knockbackThreshold, damageTime, damageThreshold
 			new Item.Properties().spear(GUIDITE_TOOL_MATERIAL, 2.8f, 0.3f, 1.4f, 1.1f, 2.0f, 1.1f, 0.15f, 0.25f, 0.45f)
-	);
+	);*/
 
 
 	public static Identifier id(String path) {

@@ -1,4 +1,4 @@
-package com.mdevlearning;
+package com.mdevlearning.entities;
 
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;
